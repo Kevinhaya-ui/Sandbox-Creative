@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Quiz</title>
+    <link rel="stylesheet" href="path.css">
+    <link rel="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="wrapper">
+        <header id="main-header">
+            <h2>Quiz Sayang</h2>
+        </header>
+
+        <main class="card">
+            <h1 id="pertanyaan" class="question-text">Udah siap blom???</h1>
+            
+            <div id="answer-container" class="answers">
+                <button class="answer-box" id="btn1" onclick="berjalanKe('step1_1')">Siap dong!☺️</button>
+                <button class="answer-box" id="btn2" onclick="berjalanKe('step1_1')">Ngga maoo😤</button>
+            </div>
+
+           <div id="essay-container" style="display: none; flex-direction: column; align-items: center; gap: 20px; width: 100%;">
+                <textarea id="essay-input" placeholder="Ketik jawabanmu di sini..." 
+                     rows="5"></textarea> 
+                <button class="answer-box" id="btn-kirim-esai">Kirim Jawaban</button>
+            </div>
+        </main>
+
+        <section id="info-section" class="info-area">
+            <p id="info-text">10</p> 
+        </section>
+    
+        <footer>
+            <p>Built by Vin & Va with ❤️</p>
+        </footer>
+    </div>
+    <script src="path.js"></script>
+</body>
+</html>
