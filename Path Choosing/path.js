@@ -138,10 +138,11 @@ function mulaiTimer(tujuanOtomatis) {
 
 function berjalanKe(step, point = 0) {
     totalskor += Number(point);
-    clearInterval(timer); // Hentikan timer pertanyaan sebelumnya
+    clearInterval(timer); // Selalu hentikan timer lama setiap kali pindah step
 
     const mainContent = document.querySelector('.card');
     const infoArea = document.querySelector('.info-area');
+    const infoDisplay = document.getElementById('info-text');
 
     if (step === 'final') {
         bukaKejutanFinal();
@@ -158,7 +159,6 @@ function berjalanKe(step, point = 0) {
         document.getElementById('main-header').querySelector('h2').innerText = data.header;
         document.getElementById('pertanyaan').innerText = data.q;
 
-        // TAMPILKAN ELEMEN SESUAI TIPE
         const btnContainer = document.getElementById('answer-container');
         const essayContainer = document.getElementById('essay-container');
 
@@ -166,11 +166,14 @@ function berjalanKe(step, point = 0) {
             btnContainer.style.display = 'none';
             essayContainer.style.display = 'flex';
             essayContainer.querySelector('button').setAttribute('onclick', `kirimEsai('${data.next}')`);
-            // Mulai timer ke langkah setelah esai
-            mulaiTimer(data.next); 
+            
+            // --- MODIFIKASI DI SINI ---
+            infoArea.style.visibility = 'hidden'; // Sembunyikan area timer saat esai
+            // Jangan panggil mulaiTimer() di sini
         } else {
             btnContainer.style.display = 'grid';
             essayContainer.style.display = 'none';
+            infoArea.style.visibility = 'visible'; // Tampilkan kembali timer untuk pilihan ganda
 
             document.getElementById('btn1').innerText = data.btn1[0];
             document.getElementById('btn1').setAttribute('onclick', `berjalanKe('${data.btn1[1]}', ${data.btn1[2] || 0})`);
@@ -178,7 +181,7 @@ function berjalanKe(step, point = 0) {
             document.getElementById('btn2').innerText = data.btn2[0];
             document.getElementById('btn2').setAttribute('onclick', `berjalanKe('${data.btn2[1]}', ${data.btn2[2] || 0})`);
             
-            // Mulai timer ke langkah selanjutnya (diambil dari tujuan btn1/btn2 karena linear)
+            // Mulai timer hanya untuk pilihan ganda
             mulaiTimer(data.btn1[1]); 
         }
 
